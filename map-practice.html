@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="showNames()">
+Show Names
+</button>
+
+<div id="result"></div>
+
+<script>
+
+function showNames(){
+
+    let drivers=[
+        {
+            name:"Lewis Hamilton",
+            number:"44"
+        },
+        {
+           name:"Max Verstappen",
+            number:"3" 
+        },
+        {
+            name:"Kimi Antonelli",
+            number:"12"
+        }
+    ];
+
+    let names= drivers.map(function(driver){
+
+        return driver.name;
+    });
+
+    let result=
+    document.querySelector("#result");
+
+    result.innerHTML="";
+
+    names.forEach(function(name){
+
+        result.innerHTML +=
+        "<p>" + name + "</p>"
+    });
+}
+</script>
+</body>
+</html>

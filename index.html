@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html>
+<head> 
+  <style>
+    
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background-color:#222;
+      padding:15px 30px;
+    }
+    
+    body{
+      margin:0;
+      background-color:black;
+      padding-top:70px;
+    }
+    
+    .navbar h3{
+      color:white;
+    }
+    
+    .nav-links{
+      display:flex;
+      gap:20px;
+    }
+    
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+    
+    .nav-links a:hover{
+      color:red;
+    }
+    
+    .navbar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:1000;
+      
+      box-shadow:0 2px 10px rgba(0,0,0,0.5);
+    }
+ 
+    @media (max-width:600px){
+      
+      .container{
+        flex-direction:column;
+        align-items:center;
+      }
+      h1{
+        font-size:30px;
+      }
+    }
+  
+  h1{
+    margin:20px;
+    padding:10px;
+    background-color:red;
+    color:black;
+    font-size:30px;
+    text-align:center;
+    }
+    h2{
+      color:white;
+    }
+    
+  table{
+    margin:auto;
+    margin-top:20px;
+    }
+
+  table, th, td{
+    border:1px solid white;
+    border-collapse:collapse;
+    color:white;
+    padding:10px;
+  }
+  
+    .box{
+      position:relative;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      color:white;
+      justify-content:center;
+      flex-direction:column;
+      width:150px;
+      height:80px;
+      background-color:#444;
+      margin:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.5);
+      transition:0.3s;
+    }
+    
+    .box:hover{
+      transform:translateY(-5px);
+      background-color:white;
+      color:black;
+      cursor:pointer;
+    }
+    
+    .container{
+      align-items:center;
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    
+    .page{
+      max-width:900px;
+      margin:auto;
+      padding:20px;
+    }
+    
+    input, button{
+      margin:5px;
+      padding:5px;
+    }
+    
+    .card{
+      gap:20px;
+      background-color:#333;
+      color:white;
+      padding:20px;
+      margin:10px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.5);
+    }
+    
+    footer{
+      color:white;
+      display:flex;
+      justify-content:center;
+      gap:30px;
+      margin-top:10px;
+    }
+    
+    form{
+     text-align:center; 
+     margin-top:20px;
+    }
+    
+    .position-box{
+      width:150px;
+      height:80px;
+      background-color:red;
+      color:white;
+      
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      
+      margin-top:20px;
+      border-radius:10px;
+    }
+    
+    .featured-card{
+      position:relative;
+    }
+    
+    .badge{
+      position:absolute;
+      
+      top:10px;
+      right:10px;
+      
+      background-color:red;
+      color:white;
+      
+      padding:8px 12px;
+      
+      border-radius:8px;
+      
+      font-size:12px;
+    }
+    
+    .layout{
+      flex-direction:column;
+      display:flex;
+      gap:20px;
+      margin-top:20px;
+    }
+    
+    .sidebar{
+      width:100%;
+      background-color:#222;
+      color:white;
+      padding:20px;
+      border-radius:10px;
+    }
+    
+    .content{
+      flex:1;
+      background-color:#444;
+      color:white;
+      padding:20px;
+      border-radius:10px;
+    }
+    
+    .grid-layout{
+      display:grid;
+      
+      grid-template-columns:repeat(3, 1fr);
+      
+      gap:20px;
+      
+      margin-top:20px;
+    }
+    
+    .grid-item{
+      background-color:#444;
+      color:white;
+      
+      padding:30px;
+      
+      border-radius:12px;
+      
+      text-align:center;
+      
+      transition:0.3s;
+    }
+    
+    .grid-item:hover{
+      background-color:red;
+      
+      transform:scale(1.05);
+    }
+    
+    #driverList{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:20px;
+    }
+  
+    .light-mode{
+      background-color:white;
+      color:black;
+    }
+    
+    .light-mode .card{
+      background-color:#ddd;
+      color:black;
+    }
+    
+    .light-mode h2{
+      color:black;
+    }
+    
+    .light-mode table,
+    .light-mode th,
+    .light-mode td{
+      color:black;
+      border:1px solid black;
+    }
+    .driver-name{
+      font-weight:bold;
+      font-size:18px;
+    }
+    
+    .team-name{
+      font-size:14px;
+      color:#ccc;
+    }
+    
+    .delete-btn{
+      position:absolute;
+      top:5px;
+      right:5px;
+      background:red;
+      color:white;
+      border:none;
+      border-radius:50%;
+      width:25px;
+      height:25px;
+      cursor:pointer;
+    }
+    
+    .favorite-btn{
+      transform:scale(1.2);
+      position:absolute;
+      top:5px;
+      left:5px;
+      
+      background:none;
+      border:none;
+      
+      font-size:20px;
+      cursor:pointer;
+    }
+    
+    .favorite{
+      border:2px solid gold;
+      background-color:#665200;
+    }
+  </style>
+</head>
+  
+<body>
+  <nav class="navbar">
+    
+ <h3>Racing Club</h3>
+    
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Drivers</a>
+    <a href="#">Teams</a>
+    <a href="#">Contact</a>
+   </div>
+    
+  </nav>
+    
+  <div class="page">
+    
+     <h1>My Racing Club</h1>
+ <button onclick="changeTitle()">
+   Change Title
+    </button>
+    
+ <button onclick="darkmode()">
+   Dark Mode
+    </button>
+    
+    <h2>Add New Driver</h2>
+   
+     <input
+     type="text"
+     id="driverInput"
+     placeholder="Driver Name"
+     onkeydown="handleEnter(event)"
+     >
+    
+    <input
+    type="text"
+    id="teamInput"
+    placeholder="Team Name"
+    >
+    
+    <input
+    type="file"
+    id="imageInput"
+    accept="image/*"
+    >
+    
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search Driver"
+    oninput="searchDriver()"
+    >
+    
+    <button onclick="addDriver()">
+      Add Driver
+    </button>
+    
+    <button onclick="searchDriver()">
+      Search
+    </button>
+    
+    <p id="driverCount">Total Drivers: 0</p>
+    
+    <button onclick="deleteAllDrivers()">
+      Delete
+    </button>
+    
+    <div id="driverList"></div>
+<main>
+  <section>
+    <h2>Lewis Hamilton</h2>
+  </section>
+  <section>
+    <h2>Max Verstappen</h2>
+  </section>
+</main>
+  
+<footer>
+  <p>Email</p>
+  <p>Passwords</p>
+  </footer>
+
+<form>
+  <input type="text">
+  <input type="email">
+  <button>Submit</button>
+</form>
+
+<table>
+  
+  <tr>
+    <th>Driver</th>
+    <th>Country</th>
+  </tr>
+  
+  <tr>
+    <td>Lewis Hamilton</td>
+    <td>UK</td>
+  </tr>
+ 
+ <tr>
+   <td>Max Versteppen</td>
+   <td>Naderland</td>
+  </tr>
+  </table>
+  
+  <div class="card featured-card">
+  <h2>Featured Drivers</h2>
+  <div class="badge">Top Team</div>
+    
+  <div class="container">
+  <div class="box">Lewis</div>
+  <div class="box">Max</div>
+  <div class="box">Charles</div>
+  <div class="box">Lando</div>
+  <div class="box">Oscar</div>
+  </div>
+  </div>
+  
+  <div class="card">
+  <h2>Backup Drivers</h2>
+    
+  <div class="container">
+   <div class="box">Lewis</div>
+   <div class="box">Max</div>
+   <div class="box">Charles</div>
+   <div class="box">Lando</div>
+   <div class="box">Oscar</div>
+  </div>
+  </div>
+
+  <div class="card featured-card">
+    <h2>Position Practice</h2>
+    <div class="badge">Top Team</div>
+    
+    <div class="position-box">
+         Ferrari
+      </div>
+    
+    <div class="layout">
+      
+      <div class="sidebar">
+      <p>Lewis</p>
+      <p>Max</p>
+      <p>Charles</p>
+      <p>Lando</p>
+    </div>
+    
+      <div class="content">
+         <h2>Main Content</h2>
+    <p>driver information here</p>
+    </div>
+      
+    </div>
+    
+    <div class="grid-layout">
+      
+      <div class="grid-item">Lewis</div>
+      <div class="grid-item">Max</div>
+      <div class="grid-item">Charles</div>
+      <div class="grid-item">Lando</div>
+      <div class="grid-item">Oscar</div>
+      <div class="grid-item">Carlos</div>
+      
+    </div>
+    
+</div>
+    
+<script>
+  
+ function changeTitle(){
+    
+ let title=document.querySelector("h1");
+    
+  if(title.innerText=="My Racing Club"){
+    title.innerText="Welcome F1 Fans!";
+  } else {
+    title.innerText="My Racing Club";
+  }
+  }
+  
+  function darkmode(){
+     document.body.classList.toggle("light-mode");
+    }
+ 
+  function saveDrivers(){
+    
+    console.log("saveDrivers called");
+      
+      let allDrivers=[];
+      
+      let drivers=
+      document.querySelectorAll("#driverList .box");
+    
+      console.log(drivers.length); 
+    
+      drivers.forEach(function(driver){
+        
+        let name=
+        driver.querySelector(".driver-name").innerText;
+        
+        let team=
+        driver.querySelector(".team-name").innerText;
+        
+        let image=
+        driver.querySelector("img").src;
+        
+        let isFavorite=
+        driver.classList.contains("favorite");
+        
+        allDrivers.push({
+          name:name,
+          team:team,
+          image:image,
+          favorite:isFavorite
+        });
+        
+      });
+      
+      console.log(allDrivers);
+    
+      localStorage.setItem(
+      "drivers",
+      JSON.stringify(allDrivers)
+      );
+  }
+
+  function createDriverCard(
+     driverName,
+     teamName,
+     imageUrl,
+     isFavorite=false
+    ){
+    
+      let newDriver=document.createElement("div");
+    
+    newDriver.innerHTML=
+    `
+    <button class="delete-btn">X</button>
+    <button class="favorite-btn">⭐</button>
+    
+    <img
+    src="${imageUrl}"
+    width="80"
+    height="80"
+    style="border-radius:50%; object-fit:cover;"
+    >
+    
+    <div class="driver-name">${driverName}</div>
+    <div class="team-name">${teamName}</div>
+    `;
+    newDriver.classList.add("box");
+
+    console.log(driverName, isFavorite);
+      
+    if(isFavorite){
+      newDriver.classList.add("favorite");
+    }
+      
+    let deleteBtn=
+    newDriver.querySelector(".delete-btn");
+    
+    deleteBtn.onclick=function(event){
+    
+    event.stopPropagation();
+    
+    newDriver.remove();
+    
+    saveDrivers();
+    
+    updateCount();
+  }
+    
+    let favoriteBtn=
+    newDriver.querySelector(".favorite-btn");
+    
+    favoriteBtn.onclick=function(event){
+      
+    event.stopPropagation();
+      
+    newDriver.classList.toggle("favorite");
+
+    console.log(
+      newDriver.classList.contains("favorite")
+    );
+      
+    saveDrivers();
+    
+    }
+    
+    newDriver.onclick=function(){
+      
+    let newName=
+    prompt("Edit driver name");
+      
+    let newTeam=
+    prompt("Edit team name");
+      
+    if(newName !== null && newName.trim() !== ""){
+    
+     newDriver.querySelector(".driver-name")
+     .innerText=newName;
+      
+     if(newTeam !== null && newTeam.trim() !== ""){
+    
+     newDriver.querySelector(".team-name")
+     .innerText=newTeam;
+     }
+    saveDrivers();
+    }
+    }
+      
+    document.querySelector("#driverList")
+    .appendChild(newDriver);
+    }
+    
+  function addDriver(){
+    let input=document.querySelector("#driverInput");
+    let driverName=input.value;
+    
+    let teamName=
+    document.querySelector("#teamInput").value;
+    
+    let imageFile=
+    document.querySelector("#imageInput").files[0];
+    
+    let reader=new FileReader();
+    
+    reader.onload=function(e){
+      
+      let imageUrl=e.target.result;
+      
+      createDriverCard(
+       driverName,
+       teamName,
+       imageUrl
+      );
+      
+      saveDrivers();
+      updateCount();
+
+      input.value="";
+      document.querySelector("#teamInput").value="";
+      document.querySelector("#imageInput").value=""; 
+    };
+    
+    if(imageFile){
+      reader.readAsDataURL(imageFile);
+    }else{
+
+      createDriverCard(
+        driverName,
+        teamName,
+        ""
+      );
+
+      saveDrivers();
+      updateCount();
+    }
+    
+    if (driverName.trim()==""){
+      alert("Please enter driver name");
+      return;
+    }
+    
+  }
+  
+  function deleteAllDrivers(){
+    
+    let confirmDelete=
+    confirm("Delete all drivers?");
+    
+    if(confirmDelete){
+    
+    document.querySelector("#driverList")
+    .innerHTML="";
+      
+    localStorage.removeItem("drivers");
+      
+    updateCount();
+    }
+  }
+  
+  function searchDriver(){
+    
+    let searchValue=
+    document.querySelector("#searchInput").value.toLowerCase().trim();
+    
+    let drivers=
+    document.querySelectorAll("#driverList .box");
+    
+    drivers.forEach(function(driver){
+      
+    let driverText= driver.innerText.toLowerCase();
+      
+    if(searchValue===""){
+      driver.style.display="flex";
+    }
+      else if(driverText.includes(searchValue)){
+        driver.style.display="flex";
+    }
+     else{
+       driver.style.display="none";
+     }
+    
+    });
+  }
+  
+  function handleEnter(event){
+    
+    if(event.key==="Enter"){
+      event.preventDefault();
+      addDriver();
+    }
+  }
+  
+  function loadDrivers(){
+    
+    let savedDrivers=
+    JSON.parse(localStorage.getItem("drivers"));
+    
+    console.log("savedDrivers=", savedDrivers);
+    
+    if(savedDrivers){
+      
+      savedDrivers.forEach(function(driver){
+        
+       createDriverCard(
+         driver.name,
+         driver.team,
+         driver.image,
+         driver.favorite
+       );
+        
+      });
+      
+    }
+        updateCount();
+      }
+  
+  loadDrivers();
+  
+  function updateCount(){
+    
+    let drivers=
+    document.querySelectorAll("#driverList .box");
+    
+    document.querySelector("#driverCount")
+    .innerText=
+     "Total Drivers: "+ drivers.length;
+  }
+  
+  </script>
+   
+</body>
+</html>

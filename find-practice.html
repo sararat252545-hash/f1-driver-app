@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input
+type="text"
+id="numberInput"
+placeholder="Driver Number">
+
+<button onclick="findDriver()">
+Search
+</button>
+
+<div id="result"></div>
+
+<script>
+
+function findDriver(){
+
+    let drivers=[
+        {
+            name:"Lewis Hamilton",
+            number:"44"
+        },
+
+        {
+            name:"Max Verstappen",
+            number:"3"
+        },
+
+        {
+            name:"Kimi Antonelli",
+            number:"12"
+        }
+    ];
+
+    let number=
+    document.querySelector("#numberInput").value;
+  
+   console.log(number);
+
+    let driver=
+    drivers.find(function(driver){
+    
+        return driver.number === number;
+    });
+
+    console.log(driver);
+
+    let result=
+    document.querySelector("#result");
+
+    if(driver){
+
+        result.innerHTML=
+        `
+        <div>
+            <h3>${driver.name}</h3>
+            <p>#${driver.number}</p>
+        </div>
+        `;
+
+    }else{
+
+        result.innerHTML=
+        "<p>Driver not found</p>";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

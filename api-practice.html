@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Practice</title>
+</head>
+
+<body>
+
+    <h1>My API Test</h1>
+
+    <button onclick="test()">
+        Load Data
+    </button>
+
+    <div id="result"></div>
+
+<script>
+
+function test(){
+
+    fetch("https://jsonplaceholder.typicode.com/users")
+
+    .then(function(response){
+
+        return response.json();
+
+    })
+
+    .then(function(data){
+
+        let result=
+        document.querySelector("#result");
+
+        data.forEach(function(user){
+
+            result.innerHTML +=
+            "<p>" + user.name + "</p>"
+
+        console.log(data);
+        
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

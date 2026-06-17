@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <style>
+
+.card{
+    background: #333;
+    color:white;
+    padding:15px;
+    margin: 10px;
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    background: #444;
+}
+
+.card h3{
+    margin: 0;
+    color:#ff4444;
+}
+
+.card p{
+    margin: 5px 0;
+}
+ </style>   
+</head>
+
+<body>
+
+<button onclick="showDrivers()">
+Show Driver 
+</button>
+
+<div id="result"></div>
+
+<button onclick="showFerrari()">
+    Show Ferrari Drivers
+</button>
+
+<div id="ferrariResult"></div>
+
+<script>
+
+function showDrivers(){
+
+    let drivers=[
+    {
+        name:"Lewis Hamilton",
+        team:"Ferrari",
+        number:"44",
+        country:"United Kingdom"
+    },
+
+    {
+        name:"Max Verstappen",
+        team:"Red Bull",
+        number:"3",
+        country:"Naderland"
+    },
+
+    {
+        name:"Kimi Antonelli",
+        team:"Mercedes Benz",
+        number:"12",
+        country:"Italy"
+    }
+
+];
+
+let result=
+document.querySelector("#result");
+
+result.innerHTML="";
+
+drivers.forEach(function(driver){
+
+    result.innerHTML+=
+    `
+   <div class="card">
+       <h3>${driver.name}</h3>
+       <p>${driver.team}</p>
+       <p>#${driver.number}</p>
+       <p>${driver.country}</p>
+   </div>
+   `;
+});
+
+}
+
+function showFerrari(){
+
+let drivers=[
+    {
+        name:"Lewis Hamilton",
+        team:"Ferrari"
+    },
+
+    {
+        name:"Max Verstappen",
+        team:"Red Bull"
+    },
+
+    {
+        name:"Kimi Antonelli",
+        team:"Mercedes Benz"
+    }
+];
+
+let ferrariDrivers=
+drivers.filter(function(driver){
+
+    return driver.team==="Ferrari";
+});
+
+let result=
+document.querySelector("#ferrariResult");
+
+result.innerHTML ="";
+
+ferrariDrivers.forEach(function(driver){
+    
+    result.innerHTML +=
+   `
+<div class="card">
+    <h3>${driver.name}</h3>
+    <p>${driver.team}</p>
+</div>
+`;
+});
+
+console.log(ferrariDrivers);
+
+}
+
+</script>
+</body>
+</html>

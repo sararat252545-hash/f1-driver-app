@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="loadUsers()">
+    Load Users
+</button>
+
+<div id="result"></div>
+
+<script>
+
+async function loadUsers(){
+
+    let response=
+    await fetch("https://jsonplaceholder.typicode.com/users");
+
+    let data=
+    await response.json();
+
+    let result=
+    document.querySelector("#result");
+
+    result.innerHTML="";
+
+    data.forEach(function(user){
+
+        result.innerHTML+=
+        `
+        <div>
+            <h3>${user.name}</h3>
+            <p>${user.email}</p>
+        </div>
+        `;
+    });
+
+}
+</script>
+
+</body>
+</html>
